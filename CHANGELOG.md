@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.0.13373 (2026-12-05)
+
+Built from Waev 1.0.5 (265).
+
+- **Edit a route from a message's path.** A direct message's Route details
+  can copy its path, or the way back, as MeshCore path text, and Edit Route
+  from This Path opens the new route editor with those hops. The editor also
+  takes pasted path text, and asks before a pasted route replaces hops you
+  already have. Nothing reaches the radio until you save.
+- **Sensor alerts in Messages.** A sensor's alerts arrive as a read-only
+  thread under Peers, counted in the badge and the bell like any other
+  unread.
+- **Companion setup links.** A meshcore://companion-setup link pasted into
+  Add contact opens one sheet listing its radio settings, channels and
+  contacts; nothing is written until you pick an item.
+- **Find Wi-Fi companions.** node.link's Over the network form can search
+  the repeater's network for MeshCore companions and fill in the one you
+  choose.
+- **Open at first unread.** A conversation opens at its first unread
+  message; Settings › Chats can turn it off.
+- **v1.19 handheld settings.** On a handheld linked over TCP or Bluetooth,
+  Hardware shows its Bluetooth name and time zone, and Position source its
+  GPS fix settings.
+- **A ping's answer shows both readings and the round trip.** A repeater's
+  Ping response now names who answered, then says how well it heard you and
+  how well your radio heard it back, each with its quality word, and the
+  round trip: the time from send to answer. A person's companion reports
+  paths only, so its answer gains the round trip above them. On a companion
+  this repeater hosts, the round trip includes the repeater's wait for a
+  clear channel.
+- **The badge and the bell agree.** Both count the same conversations, and
+  muted channels no longer count.
+- **The Peers column keeps its own header.** In three columns, the Peers
+  pane no longer shows the Channels sort and actions.
+- **A message history toggle is no longer lost.** On Settings › Connection,
+  a toggle that landed while Waev was still reading the history could be
+  ignored: the page kept the old state until the repeater's stream
+  reconnected, or for up to ten minutes. The toggle's own read is now always
+  made.
+
 ## 1.0.13111 (2026-11-18)
 
 Built from Waev 1.0.5 (262).
