@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.13443 (2026-12-12)
+
+Built from Waev 1.0.5 (266).
+
+- **A page that can't start says why.** When Waev's engine doesn't answer,
+  the page no longer waits in silence. After a few seconds it checks the
+  node and names the cause: the plugin is off, the engine keeps stopping or
+  has no build for the machine, your browser can't reach the engine's port,
+  or the console is on another port than the plugin is set for. On Docker,
+  where the engine's port usually isn't published, the page gives one
+  command to copy that publishes it, and carries on by itself once the port
+  answers. It keeps checking, so the screen clears when the node is ready.
+  Copy details gives you a short report to pass on, with no keys or
+  addresses in it.
+- **Sign-in no longer waits for the engine.** The sign-in screen appears
+  even when the engine is down, so a node with a problem can still be
+  diagnosed.
+
 ## 1.0.13373 (2026-12-05)
 
 Built from Waev 1.0.5 (265).
