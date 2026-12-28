@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.13635 (2026-12-28)
+
+- **Sending messages on openHop.** Fixed a check in 1.0.13634 that could
+  block channel messages and DMs even while the radio was connected and
+  receiving messages. This also fixes Companion inside waev:outpost.
+  You can keep your radio, channel and region settings.
+
 ## 1.0.13634 (2026-12-28)
 
 Built from Waev 1.0.5 (267).
