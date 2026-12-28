@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.0.13634 (2026-12-28)
+
+Built from Waev 1.0.5 (267).
+
+- **Channels on a hosted radio.** In **Settings › Chats & channels ›
+  Channels**, open **Import public channels** to review up to 40 names
+  like `#hardware`. Choose **Restore Public** to add the standard Public
+  channel to a free slot. Existing channels stay in place.
+- **Show channel data.** Turn this on in the same settings to see verified
+  data packets in the open channel. They leave unread counts unchanged.
+- **Contacts and adverts.** Review nearby discoveries before saving them,
+  choose which contact types to save automatically and check the location
+  in a signed advert before sharing it.
+- **Radio requests.** Open a saved repeater, room server or sensor from
+  the map or **Radio › Contacts**. Confirm before signing in or requesting
+  status, telemetry or repeater neighbours.
+- **Retry by flood.** After a failed or unconfirmed direct message, retry
+  over the saved route or clear it on the shared radio and flood once. An
+  unconfirmed message may arrive twice. A temporary flood region set in
+  **Settings › Chats & channels › Regions** persists when you leave the page.
+- **Shared radio limits.** All browsers and paired devices share an
+  allowance for sends and retries. [See the limits](INSTALL.md#shared-radio-limits).
+
+## 1.0.13624 (2026-12-27)
+
+Built from Waev 1.0.5 (267).
+
+- **HTTPS and shared sign-in.** [Connect through your reverse proxy](INSTALL.md#connect-your-browser)
+  over WSS. In waev:outpost 1.0.0 or later, **Chat** can use your existing
+  session. You can still open Waev directly with the console password.
+- **Session controls.** When using Waev directly, **Settings › This
+  browser › Security** offers automatic sign-out after 15 minutes, 1 hour
+  or 8 hours of inactivity. **Stay signed in** keeps a session for up to
+  90 days from sign-in, subject to the repeater's own expiry.
+- **Channel links and history.** Select a name like `#hardware` to open the
+  channel or review adding it. On openHop 1.1.5 or later with the journal on,
+  **Settings › Connection › Earlier channel messages** can recover messages
+  that match your current channels. They arrive as read. Previously deleted
+  messages can return if their packets are still available.
+- **Reconnection and unread counts.** Waev reconnects after a Wi-Fi change
+  or repeater restart and keeps each companion's favourites, mutes and
+  unread counts separate. Hidden conversations stop marking new messages
+  as read.
+
 ## 1.0.13443 (2026-12-12)
 
 Built from Waev 1.0.5 (266).

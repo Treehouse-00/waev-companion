@@ -31,8 +31,8 @@ hosted CI is involved. The lane:
 
 - refuses an uncommitted or dirty checkout;
 - builds from a fresh copy of the source at the release commit;
-- compiles the engine for each processor and checks that each stays under
-  16 MiB;
+- compiles the engine for each processor and checks that each compressed
+  engine stays under 16 MiB;
 - runs the engine against a stand-in companion and checks that attaching
   never changes the companion's flood scope;
 - checks the web UI's use of browser features that need a secure context;
@@ -59,6 +59,8 @@ A release's assets are never replaced. A fix ships as a new version.
 
 ## The openHop plugin catalogue
 
-The plugin is not listed in the openHop plugin catalogue yet. A listing would
-name one approved version with its wheel URL and SHA-256, and each update
-would go through the catalogue's review before repeaters offer it.
+The [openHop catalogue](https://github.com/openhop-dev/openhop-plugin-catalogue)
+lists the approved version of `waev.companion` with its wheel URL and SHA-256.
+Each update goes through openHop review, so the
+[latest GitHub release](https://github.com/Treehouse-00/waev-companion/releases/latest)
+can be newer. You can [install that wheel manually](INSTALL.md#install).

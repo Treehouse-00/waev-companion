@@ -26,18 +26,19 @@
 Waev is a MeshCore companion for iPhone, Mac and Android. This plugin puts the
 same engine on your repeater and serves Waev to any browser on your network:
 channels and direct messages, the mesh map, and every setting a companion
-needs. Sign in with your repeater's password, choose a radio, and you're on
-the mesh.
+needs. Open **Chat** in waev:outpost to use your existing sign-in, or open
+Waev on its own and sign in with your repeater's console password.
 
 ## Install
 
-1. Download the wheel from the [latest release](https://github.com/Treehouse-00/waev-companion/releases/latest).
-2. In your repeater's interface, open **System → Plugins → Install plugin wheel**, pick it, and **Enable** `waev.companion`.
-3. **Open UI**, sign in with the repeater's password, and choose a radio on **Settings › Connection**.
+1. In openHop's **System → Plugins**, install **Waev** (`waev.companion`) from the catalogue. If the version you need is newer, [install the latest wheel](INSTALL.md#install) from GitHub.
+2. Enable the plugin. Choose **Open UI** or open **Chat** in waev:outpost on the same repeater.
+3. Choose a radio in **Settings › Connection**.
 
-Needs openHop Repeater 1.1.2 or later on a Raspberry Pi or Debian host, and
-port 8792 open on your network. [INSTALL.md](INSTALL.md) has the details,
-upgrades, Bluetooth handhelds, moving from `waev.push`, and removal.
+Requires openHop Repeater 1.1.2 or later on a Raspberry Pi or Debian host.
+For HTTPS and shared sign-in with waev:outpost 1.0.0 or later, use Companion
+1.0.13624 or later. See [connection setup](INSTALL.md#connect-your-browser)
+for trusted LANs and HTTPS reverse proxies.
 
 ## What you get
 
@@ -75,25 +76,29 @@ keeps the appearance and language you choose.
 ## How it works
 
 The plugin runs the Waev engine beside your repeater, as its own service.
-The repeater serves the page at `/plugins/waev.companion/`; the page talks
-to the engine over a WebSocket on port 8792.
+The repeater serves the page at `/plugins/waev.companion/`. Over HTTPS, your
+reverse proxy forwards a secure WebSocket on the console's own address to
+the engine. On a trusted LAN over HTTP, the browser connects to the engine
+directly on port 8792 by default.
 
-On a companion the repeater hosts, Waev is a guest. It attaches only while
-you're using it, lets go when you're not, and never takes a message queued
-for a phone. Every phone receives exactly what it would without the plugin.
+When another app holds a hosted companion, you can still chat. To change
+radio settings, disconnect that app first. Reading messages in the browser
+leaves the phone’s message queue intact.
 
-Waev never transmits on its own. Messages, traces and adverts go out when you
-send them, and adverts only on your action or your schedule.
+Browser tabs and paired devices share [radio send limits](INSTALL.md#shared-radio-limits).
+Reading messages uses none of that allowance. The plugin stores recent send
+times on the repeater to keep limits in effect across restarts.
 
 ## Your data
 
-Everything stays on your repeater, in the plugin's `data/` folder: the chat
-history, the companion choice, the engine's key for the repeater's API, and
-push's registrations when push is on. Nothing is sent anywhere unless you
-turn on push, which seals each notification end to end before it leaves and
-passes it through Waev's relay to Apple or Google as ciphertext. The map
-loads its tiles from [Maptoolkit](https://www.maptoolkit.org/) in your
-browser.
+The plugin keeps chat history, the companion choice, the engine's API key
+and any push registrations in its `data/` folder on the repeater. If you
+choose **Stay signed in**, this browser keeps your session. Only use this
+option on a trusted device.
+
+Optional push notifications are encrypted end to end before Waev's relay
+passes them to Apple or Google. The map loads tiles from
+[Maptoolkit](https://www.maptoolkit.org/) in your browser.
 
 Waev connects to independent, user-operated MeshCore networks. It does not
 operate or moderate them; messages may be relayed or stored by other
